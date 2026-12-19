@@ -1,11 +1,11 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>一封密信 · 冬夜邮局</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#23425c,#09192e 64%,#060f1d);color:#fff1cd;display:grid;place-items:center;min-height:100vh;min-height:100dvh;font-family:STSong,SimSun,serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 30% 60%,#fffffcaa,transparent) 0 0/89px 107px,radial-gradient(2px 2px at 70% 20%,#ffe5ac77,transparent) 0 0/153px 137px;mask-image:linear-gradient(black,transparent 53%,black)}
-main{position:relative;text-align:center;width:min(91%,415px);padding:44px 26px}small{letter-spacing:.32em;color:#e5bb80;font:12px Georgia;letter-spacing:.28em}h1{font-weight:400;letter-spacing:.2em;font-size:32px;margin:20px 0}p{font:15px/1.9 system-ui;color:#e5decf;margin:16px 0 24px}
-svg{display:block;width:148px;margin:0 auto 32px;filter:drop-shadow(0 0 24px #ffc87343)}input,button{width:100%;border:1px solid #dfbf84aa;color:inherit;padding:14px 18px;font:16px system-ui}input{border-radius:7px;background:#07162899;text-align:center}input::placeholder{color:#d1c6ac}button{cursor:pointer;background:#78362f;border-radius:32px;margin-top:16px;letter-spacing:.18em}button:hover{background:#984539}#status{color:#ffdb9d;min-height:2em;font-size:14px}body.busy form,body.busy #tip{display:none}
-</style></head><body>
+<style id="gateStyle">
+#letterGate *{box-sizing:border-box}#letterGate{margin:0;background:radial-gradient(ellipse at 50% 20%,#23425c,#09192e 64%,#060f1d);color:#fff1cd;display:grid;place-items:center;min-height:100vh;min-height:100dvh;font-family:STSong,SimSun,serif}
+#letterGate:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 30% 60%,#fffffcaa,transparent) 0 0/89px 107px,radial-gradient(2px 2px at 70% 20%,#ffe5ac77,transparent) 0 0/153px 137px;mask-image:linear-gradient(black,transparent 53%,black)}
+#letterGate main{position:relative;text-align:center;width:min(91%,415px);padding:44px 26px}#letterGate small{color:#e5bb80;font:12px Georgia;letter-spacing:.28em}#letterGate h1{font-weight:400;letter-spacing:.2em;font-size:32px;margin:20px 0}#letterGate p{font:15px/1.9 system-ui;color:#e5decf;margin:16px 0 24px}
+#letterGate svg{display:block;width:148px;margin:0 auto 32px;filter:drop-shadow(0 0 24px #ffc87343)}#letterGate input,#letterGate button{width:100%;border:1px solid #dfbf84aa;color:inherit;padding:14px 18px;font:16px system-ui}#letterGate input{border-radius:7px;background:#07162899;text-align:center}#letterGate input::placeholder{color:#d1c6ac}#letterGate button{cursor:pointer;background:#78362f;border-radius:32px;margin-top:16px;letter-spacing:.18em}#letterGate button:hover{background:#984539}#letterGate #status{color:#ffdb9d;min-height:2em;font-size:14px}#letterGate.busy form,#letterGate.busy #tip{display:none}
+</style></head><body id="letterGate">
 <main><svg viewBox="0 0 180 113" aria-hidden="true"><rect x="2" y="2" width="176" height="109" rx="5" fill="#e1c59a" stroke="#eec27e"/><path d="M3 110L90 39L177 110" fill="#f7dfb5" stroke="#cca56a"/><path d="M3 3L90 72L177 3Z" fill="#fff1d4" stroke="#bf975c"/><circle cx="90" cy="68" r="21" fill="#94332b" stroke="#d7aa5d" stroke-width="2"/><circle cx="90" cy="68" r="17" fill="none" stroke="#eeb966"/><path d="M90 54L93 65L103 68L93 71L90 82L87 71L77 68L87 65Z" fill="#ffd888"/></svg>
 <small>WINTER POST OFFICE</small><h1>一封雪夜来信</h1>
 <p id="tip">请用写信人发来的完整链接打开，<br>或在这里粘贴专属钥匙。</p>
@@ -71,6 +71,9 @@ html=template.replace('__DATA__',()=>json)
 document.body.classList.remove('busy');status.textContent='钥匙和信件不匹配，请核对最新的链接。';field.value='';return
 }
 field.value=''
+if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
+document.getElementById('gateStyle')?.remove()
+document.body.removeAttribute('id')
 document.open();document.write(html);document.close()
 }
 function readLink(){
